@@ -19,6 +19,7 @@ class AnimeRestClient extends RestClient {
     String serviceUrl = "/top/anime";
     dynamic resultFromJson = await getFromJson(serviceUrl);
     return buildAnimeList(resultFromJson);
+    //Hier wurde Map aus JSON erstellt (in Result from JSON)
   }
   Future<List<Anime>> getByQuery(String query) async {
     String serviceUrl = "/anime?q=$query";
@@ -29,16 +30,31 @@ class AnimeRestClient extends RestClient {
  /// Gibt eine Liste an Anime-Widgets zurück, welche aus der API-Rückgabe erzeugt werden.
   List<Anime> buildAnimeList(dynamic resultFromJson) {
     List<Anime> result = [];
+    List<String> genres = [];
+    
     if (resultFromJson["data"] is List) {
       for (Map<String, dynamic> dataItem in resultFromJson["data"]) {
+
+        genres = [];
+        // get genres
+        if (dataItem["genres"] is List) {
+          for (Map<String, dynamic> genreItem in dataItem["genres"]) {
+            if (genreItem["name"] is String) {
+             genres.add(genreItem["name"]);
+            }
+          }
+        }
+
         result.add(
           Anime(
-            imagePath: dataItem["images"]["jpg"]["large_image_url"],
+            imagePath: dataItem["images"]["jpg"]["large_image_url"], // ?? "..." -> Broken image, TODO
             titleEnglish: dataItem["title_english"] ?? "N/A",
             titleJapanese: dataItem["title_japanese"] ?? "N/A",
             year: dataItem["year"] ?? 0,
             season: dataItem["season"] ?? "N/A",
             synopsis: dataItem["synopsis"] ?? "N/A",
+            score: dataItem["score"] ?? 0.0,
+            genres: genres,
           ),
         );
       }

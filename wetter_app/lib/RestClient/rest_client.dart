@@ -22,15 +22,20 @@ abstract class RestClient {
     await Future.delayed(Duration(seconds: 2));
     // Hier passiert API-Aufruf
     final response = await http.get(uri);
-    // TODO: Error handling
-
-    // Fill result into response cache
+    
+    if (response.statusCode != 200) {
+      return "";
+    }
+    
+    // Fill result into response cache. Merkt sich den Response-Body zu jeder service URL..
     responseCache[serviceUrl] = response.body;
+    //response.body ist der json string..
     return response.body;
   }
   //Decode JSON.. (Nach API request)
   dynamic getFromJson(String serviceUrl) async {
     String jsonString = await run(serviceUrl);
+    //Hier wird die Map aus der JSON erstellt..
     return jsonDecode(jsonString); 
   }
 

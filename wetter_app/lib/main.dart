@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:wetter_app/RestClient/anime_rest_client.dart';
 import '../models/anime.dart';
 import 'screens/detail_screen.dart';
+
 void main() {
   runApp(const MyApp());
 }
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
   @override
@@ -22,29 +23,30 @@ class MyApp extends StatelessWidget {
         scaffoldBackgroundColor: Colors.transparent,
       ),
       home: Container(
-          decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            Color.fromARGB(255, 25, 1, 39),
-            Color.fromARGB(255, 127, 34, 156),
-            Color.fromARGB(255, 7, 2, 8),
-          ],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [
+              Color.fromARGB(255, 25, 1, 39),
+              Color.fromARGB(255, 127, 34, 156),
+              Color.fromARGB(255, 7, 2, 8),
+            ],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
           ),
-          child: MyHomePage(title: "Suche"),
-        )
-      
-      );
+        ),
+        child: MyHomePage(title: "Suche"),
+      ),
+    );
   }
 }
+
 class MyHomePage extends StatefulWidget {
   MyHomePage({super.key, required this.title});
   final String title;
   @override
   State<MyHomePage> createState() => _MyHomePageState();
 }
+
 class _MyHomePageState extends State<MyHomePage> {
   int year = 2020;
   String season = "summer";
@@ -62,6 +64,7 @@ class _MyHomePageState extends State<MyHomePage> {
     });
     return result;
   }
+
   Future<List<Anime>> updateTopItems() async {
     List<Anime> result = [];
     AnimeRestClient animeRestClient = AnimeRestClient();
@@ -71,6 +74,7 @@ class _MyHomePageState extends State<MyHomePage> {
     });
     return result;
   }
+
   Future<List<Anime>> updateSearchedItems(String query) async {
     List<Anime> result = [];
     AnimeRestClient animeRestClient = AnimeRestClient();
@@ -80,6 +84,7 @@ class _MyHomePageState extends State<MyHomePage> {
     });
     return result;
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -87,90 +92,117 @@ class _MyHomePageState extends State<MyHomePage> {
       //=========================================================================================
       body: Container(
         decoration: BoxDecoration(
-          image: DecorationImage(image: AssetImage("assets/anime3.png"), fit: BoxFit.cover)
+          image: DecorationImage(
+            image: AssetImage("assets/anime3.png"),
+            fit: BoxFit.cover,
+          ),
         ),
         padding: EdgeInsets.all(40),
         width: 800,
-       // height: double.infinity,
+        // height: double.infinity,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           //mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.start,
           children: <Widget>[
+            SizedBox(height: 10),
+            Image.asset('assets/logo_fluxmania.png'),
             //const Text('This is the Fluxi Anime App..'),
-            FutureBuilder(
-              future: result,
-              builder: (context, snapshot) {
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return SizedBox(height: 300, child: Center(child: CircularProgressIndicator()));
-              }
-              if (snapshot.hasData || snapshot.connectionState == ConnectionState.done || snapshot.connectionState == ConnectionState.none) {
-              return SizedBox(
-               // height: 200,
-                child: Column(
-                children: [
-                  SizedBox(height: 10,),
-                  Image.asset(
-                    'assets/logo_fluxmania.png',
-                    ),
-                   TextField(
-                    decoration: InputDecoration(labelText: "Suchbegriff"),
-                    style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
-                    controller: searchController,
-                    onEditingComplete: () {
-                      setState(() {
-                        if (searchController.text.length > 4) {
-                          result = updateSearchedItems(searchController.text);
-                        }
-                      });
-                    },
-                  ),
-                  TextField(
-                    decoration: InputDecoration(labelText: "Jahr"),
-                    style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
-                    maxLength: 4,
-                    controller: yearController,
-                    keyboardType: TextInputType.number,
-                    onEditingComplete: () {
-                      setState(() {
-                        year = int.parse(yearController.text);
-                        result = updateListItems();
-                      });
-                    },
-                  ),
-                  DropdownMenu(
-                    label: Text("Season"),
-                    width: 300,
-                    menuHeight: 240,
-                    controller: seasonController,
-                    onSelected: (value) async {
-                      setState(() {
-                        season = value ?? "summer";
-                      });
-                      result = updateListItems();
-                    },
-                    dropdownMenuEntries: [
-                      DropdownMenuEntry(label: "Frühling", value: "spring"),
-                      DropdownMenuEntry(label: "Sommer", value: "summer"),
-                      DropdownMenuEntry(label: "Herbst", value: "fall"),
-                      DropdownMenuEntry(label: "Winter", value: "winter"),
-                    ],
-                  ),
-                   SizedBox(height: 5,),
-                  ElevatedButton(
-                    onPressed: () {
-                       setState(() {
-                          result = updateTopItems();
-                       });
-                    },
-                    child: Text("TOP ANIME"),
-                  ),
-                ],
-                )
-              );
-              }
-              return Text("Error: ${snapshot.error}");
-              }
+            Animate(
+              effects: [
+                FadeEffect(duration: 800.ms),
+              ],
+                
+              child: FutureBuilder(
+                future: result,
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return SizedBox(
+                      height: 276,
+                      child: Center(child: CircularProgressIndicator()),
+                    );
+                  }
+                  if (snapshot.hasData ||
+                      snapshot.connectionState == ConnectionState.done ||
+                      snapshot.connectionState == ConnectionState.none) {
+                    return SizedBox(
+                      // height: 200,
+                      child: Column(
+                        children: [
+                          TextField(
+                            decoration: InputDecoration(labelText: "Suchbegriff"),
+                            style: TextStyle(
+                              fontSize: 30,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            controller: searchController,
+                            onEditingComplete: () {
+                              setState(() {
+                                if (searchController.text.length > 3) {
+                                  result = updateSearchedItems(
+                                    searchController.text,
+                                  );
+                                }
+                              });
+                            },
+                          ),
+                          TextField(
+                            decoration: InputDecoration(labelText: "Jahr"),
+                            style: TextStyle(
+                              fontSize: 25,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            maxLength: 4,
+                            controller: yearController,
+                            keyboardType: TextInputType.number,
+                            onEditingComplete: () {
+                              if (yearController.text.length != 4) {
+                                return;
+                              }
+                              setState(() {
+                                year = int.
+                                parse(yearController.text);
+                                result = updateListItems();
+                              });
+                            },
+                          ),
+                          DropdownMenu(
+                            label: Text("Season"),
+                            width: 300,
+                            menuHeight: 240,
+                            controller: seasonController,
+                            onSelected: (value) async {
+                              setState(() {
+                                season = value ?? "summer";
+                              });
+                              result = updateListItems();
+                            },
+                            dropdownMenuEntries: [
+                              DropdownMenuEntry(
+                                label: "Frühling",
+                                value: "spring",
+                              ),
+                              DropdownMenuEntry(label: "Sommer", value: "summer"),
+                              DropdownMenuEntry(label: "Herbst", value: "fall"),
+                              DropdownMenuEntry(label: "Winter", value: "winter"),
+                            ],
+                          ),
+                          SizedBox(height: 5),
+                          ElevatedButton(
+                            onPressed: () {
+                              setState(() {
+                                result = updateTopItems();
+                              });
+                            },
+                            child: Text("TOP ANIME"),
+                          ),
+                        ],
+                      ),
+                    );
+                  }
+                  return Text("Error: ${snapshot.error}");
+                },
+              ),
             ),
             SizedBox(height: 10),
             Container(
@@ -181,18 +213,18 @@ class _MyHomePageState extends State<MyHomePage> {
                 scrollDirection: Axis.horizontal,
                 itemCount: listViewWidgets.length,
                 itemBuilder: (context, index) {
-                 return GestureDetector(
-                   child: listViewWidgets[index],
+                  return GestureDetector(
+                    child: listViewWidgets[index],
                     onTap: () {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => DetailScreen(
-                          anime: listViewWidgets[index],
-                          ),
+                          builder: (context) =>
+                              DetailScreen(anime: listViewWidgets[index]),
                         ),
                       );
-                    },);
+                    },
+                  );
                 },
               ),
             ),
