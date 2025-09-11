@@ -4,33 +4,27 @@ import '../models/anime.dart';
 class AnimeRestClient extends RestClient {
   @override
   String? baseUrl = "https://api.jikan.moe/v4";
-
   @override
   dynamic get(String serviceUrl) {
     dynamic result = getFromJson(serviceUrl);
-
     return result;
     // Hier die felder auslesen und das resultat zurückgeben
   }
-
   Future<List<Anime>> getSeason(int year, {String season = "summer"}) async {
     String serviceUrl = "/seasons/$year/$season";
     dynamic resultFromJson = await getFromJson(serviceUrl);
     return buildAnimeList(resultFromJson);
   }
-
   Future<List<Anime>> getTopAnime() async {
     String serviceUrl = "/top/anime";
     dynamic resultFromJson = await getFromJson(serviceUrl);
     return buildAnimeList(resultFromJson);
   }
-
   Future<List<Anime>> getByQuery(String query) async {
     String serviceUrl = "/anime?q=$query";
     dynamic resultFromJson = await getFromJson(serviceUrl);
     return buildAnimeList(resultFromJson);
   }
-
 
  /// Gibt eine Liste an Anime-Widgets zurück, welche aus der API-Rückgabe erzeugt werden.
   List<Anime> buildAnimeList(dynamic resultFromJson) {

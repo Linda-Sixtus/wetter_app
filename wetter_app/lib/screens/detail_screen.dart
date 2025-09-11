@@ -22,17 +22,32 @@ class DetailScreen extends StatelessWidget {
                     
                     children: [
                       
-                      Image.network(anime.imagePath, height: 600),
+                      Stack(
+                        children: [
+                         Image.network(anime.imagePath, height: 600),
+                          Transform.translate(
+                            offset: Offset(330, 60),
+                            child: InkWell(
+                              
+                              child: Image.asset("assets/backButton2.png",width:70,),
+                              onTap: () {
+                                Navigator.pop(context);
+                              },
+                            ),
+                          ),
+                        
+                        ]),
                      SizedBox(height: 10),
                       Text(
                         "Jahr: ${anime.year > 0 ? anime.year : "Not found"} ${(anime.season != 'N/A') ? ", Season: ${anime.season}" : ""}",
                       ),
-                       SizedBox(height: 20),
+                       SizedBox(height: 10),
                       Padding(
-                        padding: const EdgeInsets.all(16.0),
+                        padding: const EdgeInsets.all(23.0),
                         child: Column(
                           children: [
                             Text("Title (eng): ${anime.titleEnglish}",  style: TextStyle(
+                              color: Color.fromARGB(255, 104, 74, 159),
                               fontSize: 22, 
                               fontWeight: FontWeight.bold),
                               textAlign: TextAlign.center

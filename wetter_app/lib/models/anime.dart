@@ -22,7 +22,6 @@ class Anime extends StatelessWidget {
     return Container(
       width: 300,
       height: 400,
-     
         child: Card(
            color: Colors.transparent, // Transparenter Hintergrund
         elevation: 1, // Schatteneffekt der Karte
@@ -63,8 +62,6 @@ class Anime extends StatelessWidget {
             ),
           )
         ),
-    
     );
   }
-
 }

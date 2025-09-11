@@ -62,7 +62,6 @@ class _MyHomePageState extends State<MyHomePage> {
     });
     return result;
   }
-
   Future<List<Anime>> updateTopItems() async {
     List<Anime> result = [];
     AnimeRestClient animeRestClient = AnimeRestClient();
@@ -72,7 +71,6 @@ class _MyHomePageState extends State<MyHomePage> {
     });
     return result;
   }
-
   Future<List<Anime>> updateSearchedItems(String query) async {
     List<Anime> result = [];
     AnimeRestClient animeRestClient = AnimeRestClient();
@@ -82,14 +80,11 @@ class _MyHomePageState extends State<MyHomePage> {
     });
     return result;
   }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      
       //=========================================================================================
       //=========================================================================================
-
       body: Container(
         decoration: BoxDecoration(
           image: DecorationImage(image: AssetImage("assets/anime3.png"), fit: BoxFit.cover)
@@ -118,7 +113,6 @@ class _MyHomePageState extends State<MyHomePage> {
                   Image.asset(
                     'assets/logo_fluxmania.png',
                     ),
-                   
                    TextField(
                     decoration: InputDecoration(labelText: "Suchbegriff"),
                     style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
@@ -178,7 +172,6 @@ class _MyHomePageState extends State<MyHomePage> {
               return Text("Error: ${snapshot.error}");
               }
             ),
-
             SizedBox(height: 10),
             Container(
               width: 500,
@@ -188,7 +181,6 @@ class _MyHomePageState extends State<MyHomePage> {
                 scrollDirection: Axis.horizontal,
                 itemCount: listViewWidgets.length,
                 itemBuilder: (context, index) {
-
                  return GestureDetector(
                    child: listViewWidgets[index],
                     onTap: () {
@@ -201,7 +193,6 @@ class _MyHomePageState extends State<MyHomePage> {
                         ),
                       );
                     },);
-                
                 },
               ),
             ),
