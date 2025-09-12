@@ -55,6 +55,7 @@ class AnimeRestClient extends RestClient {
             synopsis: dataItem["synopsis"] ?? "N/A",
             score: dataItem["score"] ?? 0.0,
             genres: genres,
+            trailer: dataItem["trailer"]["embed_url"] ?? "",
           ),
         );
       }

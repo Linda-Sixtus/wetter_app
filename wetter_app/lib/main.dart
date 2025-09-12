@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 import 'package:wetter_app/RestClient/anime_rest_client.dart';
 import '../models/anime.dart';
 import 'screens/detail_screen.dart';
+import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+import 'dart:io' show Platform;
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  
+
   runApp(const MyApp());
 }
 
@@ -48,7 +55,7 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  int year = 2020;
+  int year = 2024;
   String season = "summer";
   List<Anime> listViewWidgets = [];
   Future<List<Widget>>? result;

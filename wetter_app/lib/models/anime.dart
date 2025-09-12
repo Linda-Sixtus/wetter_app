@@ -10,9 +10,11 @@ class Anime extends StatelessWidget {
   String synopsis = "N/A";
   double score = 0;
   List<String> genres = [];
+  String? trailer = "";
 
   Anime(
     {
+      super.key,
       required this.imagePath, 
       required this.titleEnglish, 
       required this.titleJapanese,
@@ -20,7 +22,8 @@ class Anime extends StatelessWidget {
       required this.season,
       required this.synopsis,
       required this.score,
-      required this.genres
+      required this.genres,
+      required this.trailer,
       }
   );
   @override

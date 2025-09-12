@@ -1,12 +1,46 @@
+import 'package:youtube_player_flutter/youtube_player_flutter.dart';
+
 import '../models/anime.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
-class DetailScreen extends StatelessWidget {
+class DetailScreen extends StatefulWidget {
   const DetailScreen({super.key, required this.anime});
   final Anime anime;
+
+  @override
+  State<DetailScreen> createState() => DetailScreenState();
+}
+
+class DetailScreenState extends State<DetailScreen> {
+  late YoutubePlayerController youtubePlayerController;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.anime.trailer!= null && widget.anime.trailer!.isNotEmpty) {
+      youtubePlayerController = YoutubePlayerController(
+        initialVideoId: widget.anime.trailer!,
+        flags: const YoutubePlayerFlags(
+            autoPlay: false,
+            mute: true,
+        )
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    youtubePlayerController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
+
+   
+
+
     return Scaffold(
       body: SizedBox(
         width: double.infinity,
@@ -21,7 +55,7 @@ class DetailScreen extends StatelessWidget {
                 children: [
                   Stack(
                     children: [
-                      Image.network(anime.imagePath, height: 600),
+                      Image.network(widget.anime.imagePath, height: 600),
                       Transform.translate(
                         offset: Offset(330, 60),
                         child: InkWell(
@@ -56,7 +90,7 @@ class DetailScreen extends StatelessWidget {
                               children: [
                                 Icon(Icons.favorite, size: 20,),
                                 Text(
-                                  "  ${anime.score}",
+                                  "  ${widget.anime.score}",
                                   style: TextStyle(fontSize: 20),
                                 ),
                               ],
@@ -68,6 +102,8 @@ class DetailScreen extends StatelessWidget {
                   ),
                   SizedBox(height: 10),
                   
+               //   YoutubePlayer(controller: youtubePlayerController),
+
                   // Genres
                   SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
@@ -75,7 +111,7 @@ class DetailScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       spacing: 10,
                       children: [
-                         for (String genre in anime.genres)
+                         for (String genre in widget.anime.genres)
                         Container(
                           padding: EdgeInsets.only(left: 5, right: 5, top: 2, bottom: 2),
                           decoration: BoxDecoration(
@@ -102,7 +138,7 @@ class DetailScreen extends StatelessWidget {
 
 
                   Text(
-                    "Jahr: ${anime.year > 0 ? anime.year : "Not found"} ${(anime.season != 'N/A') ? ", Season: ${anime.season}" : ""}",
+                    "Jahr: ${widget.anime.year > 0 ? widget.anime.year : "Not found"} ${(widget.anime.season != 'N/A') ? ", Season: ${widget.anime.season}" : ""}",
                   ),
                   SizedBox(height: 10),
                   Padding(
@@ -110,7 +146,7 @@ class DetailScreen extends StatelessWidget {
                     child: Column(
                       children: [
                         Text(
-                          "Title (eng): ${anime.titleEnglish}",
+                          "Title (eng): ${widget.anime.titleEnglish}",
                           style: TextStyle(
                             color: Color.fromARGB(255, 104, 74, 159),
                             fontSize: 22,
@@ -120,7 +156,7 @@ class DetailScreen extends StatelessWidget {
                         ),
                         SizedBox(height: 5),
                         Text(
-                          "Title (jap): ${anime.titleJapanese}",
+                          "Title (jap): ${widget.anime.titleJapanese}",
                           textAlign: TextAlign.center,
                         ),
                         SizedBox(height: 20),
@@ -133,7 +169,7 @@ class DetailScreen extends StatelessWidget {
                         ),
                         SizedBox(height: 20),
                         Text(
-                          "Story: ${anime.synopsis}",
+                          "Story: ${widget.anime.synopsis}",
                           textAlign: TextAlign.center,
                           style: TextStyle(fontSize: 20),
                         ).animate().fadeIn(duration: 800.ms),
